@@ -32,17 +32,12 @@ mcp = MCPServer(
     name="edumoov",
     title="Edumoov (prototype non officiel)",
     instructions=(
-        "Accès à des données Edumoov (un établissement scolaire) via une API non "
-        "documentée, identifiée par rétro-ingénierie. Lecture libre. Écriture (annonces "
-        "d'école, cahier de liaison et commentaires, pièces jointes, réglages, fiches classe, appel) UNIQUEMENT en deux temps : un outil *_prepare_* "
-        "renvoie un aperçu et un jeton ; montrer l'aperçu à l'utilisateur et n'appeler "
-        "edumoov_write_confirm qu'après son accord explicite, jamais de ta propre initiative. "
-        "Pour cibler certaines classes seulement, préférer le cahier de liaison de chaque classe : "
-        "l'interface d'une annonce d'école n'affiche pas ses classes destinataires. "
-        "Prototype personnel "
-        "en attendant un accès officiel Edumoov — voir cartographie-edumoov.md et "
-        "spec-connecteur-mcp-edumoov.md dans le projet Claude 'Edumoov' pour le contexte "
-        "complet, les limitations connues et les règles de sécurité appliquées."
+        "Edumoov de l'école, par une API non documentée (prototype en attendant un accès officiel). Lecture libre. "
+        "Écriture (annonces, cahier de liaison, commentaires, pièces jointes, réglages, fiches classe, appel) "
+        "UNIQUEMENT en deux temps : un outil *_prepare_* rend un aperçu et un jeton ; montrer l'aperçu et n'appeler "
+        "edumoov_write_confirm qu'après l'accord explicite de l'utilisateur, jamais de sa propre initiative. Pour "
+        "écrire à certaines classes seulement, passer par leur cahier de liaison. Procédures : skill "
+        "« edumoov-communication-familles »."
     ),
 )
 
