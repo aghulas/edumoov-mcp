@@ -1,6 +1,6 @@
 ---
 name: maintenance-connecteur-edumoov
-description: Modifier, tester, valider en réel, pousser et documenter le connecteur MCP Edumoov (dépôt ~/dev/edumoov-mcp) : outils, garde-fou d'écriture, tests, déploiement Azure, specs du projet.
+description: Modifier, tester, valider en réel, pousser et documenter le connecteur MCP Edumoov (dépôt ~/dev/edumoov-mcp) : outils, garde-fou d'écriture, tests, livraison par pull request, specs du projet.
 ---
 
 # Maintenance du connecteur MCP Edumoov
@@ -58,7 +58,7 @@ Plusieurs sessions travaillent sur ce dépôt : suivre `CLAUDE.md` à la racine 
 
 - Commit et push **uniquement quand l'utilisateur le demande**. Commit en français, corps listant les changements et la validation réelle, puis les lignes d'attribution indiquées par la session courante.
 - Commit depuis le Mac (Desktop Commander) : l'outil peut refuser une commande dont le message de commit est écrit dedans (« Command not allowed », par exemple avec un message en heredoc contenant des balises `<div>`) — écrire le message dans un fichier temporaire (`write_file`), puis `git commit -F <fichier>`, et supprimer le fichier.
-- Fusion `--ff-only` dans `master` (dépôt GitHub du connecteur), push, suppression de la branche. Le push déclenche le workflow de déploiement Azure, s'il est configuré. Suivre avec `gh run list --limit 1` (depuis le Mac) jusqu'à `success` (plusieurs minutes).
+- Push de la branche `claude/<sujet>` puis pull request vers `master` : le CI la fusionne s'il est vert et supprime la branche (jamais de fusion `--ff-only` ni de push direct sur `master`). Plus de déploiement Azure depuis le 25/12/2026 (workflow retiré) : le connecteur ne tourne qu'en local.
 - Rappeler à l'utilisateur de **quitter (Cmd+Q) et relancer Claude Desktop** : le processus MCP ne recharge pas le code à chaud.
 - Toute édition de `claude_desktop_config.json` : sauvegarde horodatée avant, validation JSON après.
 

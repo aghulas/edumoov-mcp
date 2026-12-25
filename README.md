@@ -67,6 +67,8 @@ si installé avec `pip install -e .`).
 
 ### Déploiement distant (Azure App Service, streamable-http)
 
+> **Déploiement Azure arrêté le 25/12/2026** (décision de Rémi) : le workflow GitHub Actions de déploiement est retiré, le connecteur tourne en local dans Claude Desktop. Ce qui suit décrit l'ancienne installation, gardée pour l'historique ; les Web Apps sont à supprimer dans le portail Azure.
+
 ```bash
 python -m edumoov_mcp --transport streamable-http --host 0.0.0.0 --port 8003
 ```
